@@ -28,7 +28,7 @@ public class NewOrderFrame extends javax.swing.JFrame {
     public NewOrderFrame() {
         initComponents();
         burgerKingUpdate();
-        jLabel20.setText("RATE: " + BurgerKing.rating);
+        jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(OrderSys.getBrandRating("Burger King")));
     }
 
     /**
@@ -455,7 +455,7 @@ public class NewOrderFrame extends javax.swing.JFrame {
                 jComboBox7.setModel(new DefaultComboBoxModel(BurgerKing.appetizerData));
                 jComboBox9.setModel(new DefaultComboBoxModel(BurgerKing.dessertData));
                 jComboBox8.setModel(new DefaultComboBoxModel(BurgerKing.additionalChoiceData));
-                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(BurgerKing.rating/BurgerKing.rated));
+                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(OrderSys.getBrandRating("Burger King")));
     }
     
     public void arbysUpdate(){
@@ -468,7 +468,7 @@ public class NewOrderFrame extends javax.swing.JFrame {
                 jComboBox7.setModel(new DefaultComboBoxModel(Arbys.souceData));
                 jComboBox9.setModel(new DefaultComboBoxModel(Arbys.additionalChoiceData));
                 jComboBox8.setModel(new DefaultComboBoxModel(Arbys.meatTypeData));
-                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(Arbys.rating/Arbys.rated));
+                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(OrderSys.getBrandRating("Arbys")));
     }
     
     public void mcDonaldsUpdate(){
@@ -481,7 +481,7 @@ public class NewOrderFrame extends javax.swing.JFrame {
                 jComboBox7.setModel(new DefaultComboBoxModel(McDonalds.souceData));
                 jComboBox9.setModel(new DefaultComboBoxModel(McDonalds.toysChoiceData));
                 jComboBox8.setModel(new DefaultComboBoxModel(McDonalds.dessertData));
-                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(McDonalds.rating/Arbys.rated));
+                jLabel20.setText("RATE: " + new DecimalFormat("##.##").format(OrderSys.getBrandRating("McDonalds")));
     }
     
     

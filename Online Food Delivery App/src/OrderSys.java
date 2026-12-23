@@ -65,6 +65,20 @@ public class OrderSys implements RateBrand {
         }
     }
 
+    /** Markanın ekrandaki puanı: toplam puan / oy sayısı. Bilinmeyen marka için 0. */
+    public static double getBrandRating(String brand) {
+        switch (brand) {
+            case "Burger King":
+                return BurgerKing.rating / BurgerKing.rated;
+            case "Arbys":
+                return Arbys.rating / Arbys.rated;
+            case "McDonalds":
+                return McDonalds.rating / McDonalds.rated;
+            default:
+                return 0.0;
+        }
+    }
+
     public static double calculateAverageRating(String brand) {
         int ratedCount = 0;
         double totalRating = 0.0;
