@@ -29,6 +29,35 @@ class OrderSysTest {
     }
 
     @Test
+    void markaPuaniKendiOySayisinaBolunur() {
+        // McDonalds ekranda Arbys'in oy sayısına bölünüyordu: Arbys'e çok oy verilince McDonalds puanı bozuluyordu.
+        double mcOnce = OrderSys.getBrandRating("McDonalds");
+        int arbysOy = Arbys.rated;
+        double arbysToplam = Arbys.rating;
+        double mcToplam = McDonalds.rating;
+        int mcOy = McDonalds.rated;
+        try {
+            OrderSys.rate(5, "Arbys");
+            OrderSys.rate(5, "Arbys");
+            OrderSys.rate(5, "Arbys");
+            assertEquals(mcOnce, OrderSys.getBrandRating("McDonalds"), 1e-9);
+            assertEquals((arbysToplam + 15) / (arbysOy + 3), OrderSys.getBrandRating("Arbys"), 1e-9);
+            OrderSys.rate(1, "McDonalds");
+            assertEquals((mcToplam + 1) / (mcOy + 1), OrderSys.getBrandRating("McDonalds"), 1e-9);
+        } finally {
+            Arbys.rating = arbysToplam;
+            Arbys.rated = arbysOy;
+            McDonalds.rating = mcToplam;
+            McDonalds.rated = mcOy;
+        }
+    }
+
+    @Test
+    void bilinmeyenMarkaIcinPuanSifirdir() {
+        assertEquals(0.0, OrderSys.getBrandRating("Yok"), 1e-9);
+    }
+
+    @Test
     void ekleVeIdIleBul() {
         Order o = siparis(9001, "Arbys", "Ayşe", 4);
         assertTrue(OrderSys.addOrder(o));
