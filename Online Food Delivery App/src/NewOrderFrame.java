@@ -502,7 +502,7 @@ public class NewOrderFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBox1İtemStateChanged
 
     private void jTextField3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextField3KeyPressed
-       jTextField3.setText(jTextField3.getText().toUpperCase());
+       jTextField3.setText(jTextField3.getText().toUpperCase(java.util.Locale.ROOT));
     }//GEN-LAST:event_jTextField3KeyPressed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
